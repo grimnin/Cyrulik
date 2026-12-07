@@ -1,0 +1,39 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
+
+export interface MenuItem {
+  name: string;
+  description?: string;
+  price?: number;
+  image?: string;
+}
+
+export interface MenuSection {
+  id: string;
+  name: string;
+  items: MenuItem[];
+}
+
+interface ExternalLinks {
+  orderingUrl: string;
+  orderingProvider: string;
+  bookingUrl: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class Content {
+  private readonly http = inject(HttpClient);
+
+  readonly links = toSignal(
+    this.http.get<ExternalLinks>('/api/links').pipe(catchError(() => of(null))),
+    {
+      initialValue: null,
+    },
+  );
+
+  loadMenu() {
+    return this.http.get<MenuSection[]>('/api/menu');
+  }
+}

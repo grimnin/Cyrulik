@@ -1,4 +1,26 @@
-<main>
-  <h1>Cyrulik Śląski</h1>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="brand" routerLink="/" aria-label="Cyrulik Śląski, strona główna">
+      <span>Cyrulik Śląski</span>
+      <span class="brand-mark" aria-hidden="true">✦ &nbsp; ✂ &nbsp; ✦</span>
+    </a>
+    <nav aria-label="Nawigacja główna">
+      <a routerLink="/kafeteria" routerLinkActive="current" ariaCurrentWhenActive="page">Kafeteria</a>
+      <a routerLink="/fryzjerstwo" routerLinkActive="current" ariaCurrentWhenActive="page">Fryzjerstwo</a>
+      <a routerLink="/" fragment="o-nas">O nas</a>
+      <a routerLink="/" fragment="kontakt">Kontakt</a>
+    </nav>
+    <a class="button" [href]="content.links()?.bookingUrl ?? 'https://booksy.com/pl-pl/'">Umów wizytę <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<main id="tresc" tabindex="-1">
+  <router-outlet />
 </main>
-<router-outlet />
+<footer class="site-footer">
+  <div class="ornament" aria-hidden="true"><span>✦</span></div>
+  <div class="shell footer-layout">
+    <a class="footer-brand" routerLink="/">Cyrulik Śląski</a>
+    <a routerLink="/" fragment="kontakt">Kontakt</a>
+  </div>
+</footer>
