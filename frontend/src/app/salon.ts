@@ -14,6 +14,7 @@ import { Content } from './content';
         <div class="paper service-card">
           <h2 id="services-title"><i class="motif shaft" aria-hidden="true"></i> Cennik usług</h2>
           <p>Aktualny cennik czeka na potwierdzenie.</p>
+          <div class="service-rules" aria-hidden="true"></div>
         </div>
         <img class="cabinet" src="/images/cabinet.webp" alt="Drewniana szafa z szyldem Cyrulika Śląskiego, wizualizacja" width="640" height="440" loading="lazy">
       </div>

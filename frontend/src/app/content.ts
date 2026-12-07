@@ -27,13 +27,15 @@ export class Content {
   private readonly http = inject(HttpClient);
 
   readonly links = toSignal(
-    this.http.get<ExternalLinks>('/api/links').pipe(catchError(() => of(null))),
+    this.http.get<ExternalLinks>('/api/links').pipe(catchError(() => this.http.get<ExternalLinks>('/snapshot/links.json').pipe(catchError(() => of(null))))),
     {
       initialValue: null,
     },
   );
 
   loadMenu() {
-    return this.http.get<MenuSection[]>('/api/menu');
+    return this.http.get<MenuSection[]>('/api/menu').pipe(
+      catchError(() => this.http.get<MenuSection[]>('/snapshot/menu.json')),
+    );
   }
 }

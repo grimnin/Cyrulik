@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 82">
+  <path id="arc" d="M12 43 Q105 0 198 43" fill="none"/>
+  <text fill="#f1dfc5" font-family="Georgia, serif" font-size="21" font-weight="bold" textLength="183" lengthAdjust="spacingAndGlyphs"><textPath href="#arc" startOffset="50%" text-anchor="middle">CYRULIK ŚLĄSKI</textPath></text>
+  <g stroke="#c99559" stroke-width="1.7" fill="none" stroke-linecap="round">
+    <path d="M25 56h46m68 0h46M91 46l25 23m1-24L92 70m1-24 13 12m-5-21 22 17-4 5-22-17z"/>
+    <circle cx="119" cy="71" r="4"/><circle cx="89" cy="72" r="4"/>
+  </g>
+</svg>

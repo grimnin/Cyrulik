@@ -1,9 +1,9 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
-import { Content, MenuSection } from './content';
+import { Content, MenuItem, MenuSection } from './content';
 
 type MenuState =
   | { status: 'loading' }
@@ -26,22 +26,23 @@ type MenuState =
     @if (state.status === 'ready') {
       <nav class="categories" aria-label="Kategorie menu">
         <div class="shell">
-          @for (section of state.sections; track section.id) {
-            <a routerLink="/kafeteria" [fragment]="section.id">{{ section.id === 'sezon' ? 'Karta sezonowa' : section.name }}</a>
-          }
+          <a routerLink="/kafeteria" fragment="dania" [attr.aria-current]="category() === 'dania' ? 'true' : null"><i class="category-icon dish" aria-hidden="true"></i>Dania</a>
+          <a routerLink="/kafeteria" fragment="pizza" [attr.aria-current]="category() === 'pizza' ? 'true' : null"><i class="category-icon pizza" aria-hidden="true"></i>Pizza</a>
+          <a routerLink="/kafeteria" fragment="desery" [attr.aria-current]="category() === 'desery' ? 'true' : null"><i class="category-icon dessert" aria-hidden="true"></i>Desery</a>
+          <a routerLink="/kafeteria" fragment="napoje" [attr.aria-current]="category() === 'napoje' ? 'true' : null"><i class="category-icon cup" aria-hidden="true"></i>Napoje</a>
         </div>
       </nav>
     }
     <section class="shell detail-content" aria-labelledby="menu-title">
       <div class="dessert-photo" role="img" aria-label="Ilustracyjne zdjęcie wypieku"></div>
-      <div class="paper">
+      <div class="paper cafe-paper">
         <h2 id="menu-title"><i class="motif shaft" aria-hidden="true"></i> Karta</h2>
-        <p class="menu-note">Wybrane pozycje z przesłanych kart. Aktualność oferty i cen wymaga potwierdzenia.</p>
+
         @if (state.status === 'ready') {
           <div class="menu-grid">
-            @for (section of state.sections; track section.id) {
-              <section [id]="section.id" [class.season]="section.id === 'sezon'">
-                <h3>{{ section.name }}</h3>
+            @for (section of visibleSections(); track section.id) {
+              <section [id]="section.id">
+                @if (section.name) { <h3>{{ section.name }}</h3> }
                 <ul class="menu-list">
                   @for (item of section.items; track item.name) {
                     <li>
@@ -60,12 +61,16 @@ type MenuState =
               </section>
             }
           </div>
+          <p class="menu-note">Wybrane pozycje z przesłanych kart. Aktualność oferty i cen wymaga potwierdzenia.</p>
         } @else if (state.status === 'error') {
           <p role="status">Menu jest chwilowo niedostępne.</p>
         } @else {
           <p role="status">Wczytywanie menu…</p>
         }
       </div>
+      @if (state.status === 'ready') {
+        <a class="season-link" routerLink="/kafeteria" fragment="sezon"><span aria-hidden="true">❧</span> Karta sezonowa <span aria-hidden="true">❧</span></a>
+      }
     </section>
   `,
 })
@@ -78,4 +83,26 @@ export class Cafe {
     ),
     { initialValue: { status: 'loading' } as MenuState },
   );
+  protected readonly category = toSignal(inject(ActivatedRoute).fragment, { initialValue: null });
+  protected readonly visibleSections = computed<MenuSection[]>(() => {
+    const state = this.menu();
+    if (state.status !== 'ready') return [];
+    const category = this.category();
+    const matching = state.sections.filter(({ id }) =>
+      id === category || (category === 'napoje' && id === 'koktajle'),
+    );
+    if (matching.length) return matching;
+
+    const featured: MenuItem[] = [];
+    for (const [sectionId, itemName] of [
+      ['sezon', 'Jesienne vege kluski'],
+      ['desery', 'Domowa beza z czereśniami i migdałami'],
+      ['napoje', 'Lemoniada domowa'],
+    ]) {
+      const entry = state.sections.find(({ id }) => id === sectionId)
+        ?.items.find(({ name }) => name === itemName);
+      if (entry) featured.push(entry);
+    }
+    return [{ id: 'wybrane', name: '', items: featured }];
+  });
 }

@@ -17,10 +17,10 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render an accessible home link', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.brand')?.textContent).toContain('Cyrulik Śląski');
+    expect(compiled.querySelector('.brand')?.getAttribute('aria-label')).toContain('Cyrulik Śląski');
   });
 });

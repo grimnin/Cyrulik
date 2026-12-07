@@ -8,10 +8,11 @@
     {"name":"Zbuntowany Anioł","description":"Pizza rossa, 32 cm.","price":46}
   ]},
   {"id":"desery","name":"Desery","items":[
-    {"name":"Domowa beza z czereśniami i migdałami","price":25},
+    {"name":"Domowa beza z czereśniami i migdałami","price":25,"image":"/images/pavlova.webp"},
     {"name":"Brownie z masłem orzechowym i kajmakiem"}
   ]},
   {"id":"napoje","name":"Napoje","items":[
+    {"name":"Lemoniada domowa","description":"0,4 l lub 1 l"},
     {"name":"Espresso","price":8},
     {"name":"Latte","price":16,"image":"/images/coffee.webp"},
     {"name":"Napar imbirowy","description":"400 ml","price":18}
@@ -22,7 +23,7 @@
     {"name":"Żywiec 0%","price":12}
   ]},
   {"id":"sezon","name":"Karta jesienna","items":[
-    {"name":"Jesienne vege kluski","description":"Kluski śląskie, boczniaki, śmietana, cebula, pietruszka i parmezan.","price":32},
+    {"name":"Jesienne vege kluski","image":"/images/dumplings.webp","description":"Kluski śląskie, boczniaki, śmietana, cebula, pietruszka i parmezan.","price":32},
     {"name":"Naleśniki jesieniary","price":29},
     {"name":"Lody z malinami i bezą","price":27},
     {"name":"Herbata sezonowa","price":18}
