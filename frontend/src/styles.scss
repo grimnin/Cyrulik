@@ -76,7 +76,7 @@ em { color: var(--brass); }
   background-position: center;
 }
 .home-hero {
-  min-height: clamp(385px, 42vw, 570px);
+  min-height: clamp(350px, 37.5vw, 510px);
   text-align: center;
   background:
     radial-gradient(ellipse at 50% 35%, #39261a, transparent 70%),
