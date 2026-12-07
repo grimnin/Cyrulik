@@ -6,8 +6,12 @@ import { RouterLink } from '@angular/router';
   template: `
     <section class="hero home-hero">
       <div class="shell hero-copy">
-        <h1>Dwie pasje.<br><em>Jedno miejsce.</em></h1>
-        <div class="ornament left" aria-hidden="true"><i class="motif mining"></i></div>
+        <h1><span>Dwie pasje.</span> <em>Jedno miejsce.</em></h1>
+        <div class="ornament home-ornament" aria-hidden="true">
+          <i class="motif shaft"></i>
+          <i class="motif mining"></i>
+          <i class="motif rosette"></i>
+        </div>
         <p>Tradycja, rzemiosło i smak Śląska.</p>
       </div>
     </section>
