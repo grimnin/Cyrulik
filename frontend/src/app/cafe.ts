@@ -69,7 +69,11 @@ type MenuState =
         }
       </div>
       @if (state.status === 'ready') {
-        <a class="season-link" routerLink="/kafeteria" fragment="sezon"><span aria-hidden="true">❧</span> Karta sezonowa <span aria-hidden="true">❧</span></a>
+        <a class="season-link" routerLink="/kafeteria" [fragment]="category() === 'sezon' ? 'menu-title' : 'sezon'">
+          <span aria-hidden="true">❧</span>
+          {{ category() === 'sezon' ? 'Wróć do menu standardowego' : 'Karta sezonowa' }}
+          <span aria-hidden="true">❧</span>
+        </a>
       }
     </section>
   `,
