@@ -1,3 +1,4 @@
+import { businessLinks } from './business-links';
 import { Component, inject } from '@angular/core';
 import { Content } from './content';
 
@@ -13,14 +14,21 @@ import { Content } from './content';
       <div class="service-layout">
         <div class="paper service-card">
           <h2 id="services-title"><i class="motif shaft" aria-hidden="true"></i> Cennik usług</h2>
-          <p>Aktualny cennik czeka na potwierdzenie.</p>
-          <div class="service-rules" aria-hidden="true"></div>
+          <dl class="service-prices">
+            @for (service of services; track service.name) {
+              <div>
+                <dt>{{ service.name }}</dt>
+                <dd>{{ service.price }} zł</dd>
+              </div>
+            }
+          </dl>
+          <p class="service-note">Wybrane usługi. Pełny cennik i dostępne terminy znajdziesz w Booksy.</p>
         </div>
         <img class="cabinet" src="/images/cabinet.webp" alt="Drewniana szafa z szyldem Cyrulika Śląskiego, wizualizacja" width="640" height="440" loading="lazy">
       </div>
       <div class="booking">
         <span aria-hidden="true">✿</span>
-        <a class="button" [href]="content.links()?.bookingUrl ?? 'https://booksy.com/pl-pl/'">Umów wizytę w Booksy <span aria-hidden="true">→</span></a>
+        <a class="button" [href]="content.links()?.bookingUrl ?? bookingUrl">Umów wizytę w Booksy <span aria-hidden="true">→</span></a>
         <span aria-hidden="true">✿</span>
       </div>
     </section>
@@ -28,4 +36,11 @@ import { Content } from './content';
 })
 export class Salon {
   protected readonly content = inject(Content);
+  protected readonly bookingUrl = businessLinks.booking;
+  protected readonly services = [
+    { name: 'Strzyżenie męskie', price: 100 },
+    { name: 'Strzyżenie i pielęgnacja brody', price: 70 },
+    { name: 'Komplet włosy + broda', price: 170 },
+    { name: 'Strzyżenie damskie z modelowaniem', price: 170 },
+  ];
 }

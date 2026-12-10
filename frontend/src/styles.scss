@@ -243,7 +243,6 @@ em { color: var(--brass); }
 .price { white-space: nowrap; margin-left: auto; align-self: flex-start; }
 .season h3::before { content: '✿'; margin-right: .55em; color: #825128; font-size: .8em; }
 .service-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1rem; }
-.service-card { min-height: 250px; }
 .cabinet { width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--brass); }
 .booking { display: flex; align-items: center; justify-content: center; gap: 1.2rem; padding-top: 1.25rem; color: var(--brass); }
 
@@ -256,7 +255,6 @@ em { color: var(--brass); }
   .gateways, .history, .service-layout, .menu-grid { grid-template-columns: 1fr; }
   .gateways { gap: 1.25rem; }
   .history { gap: 1rem; }
-  .service-card { min-height: 170px; }
   .cabinet { max-height: 330px; }
 }
 
@@ -306,15 +304,11 @@ em { color: var(--brass); }
 .season-link span { color: var(--brass); }
 .season-link:hover { text-decoration: underline; }
 .service-layout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: stretch; }
-.service-card { min-height: 440px; }
 .service-card h2::after { content: ''; flex: 1; height: 1px; background: #98714d; }
-.service-rules { height: 245px; margin-top: 1rem; background: repeating-linear-gradient(180deg, transparent 0 34px, #57402c 34px 35px); }
 .cabinet { object-position: center; }
 @media (max-width: 720px) {
   .category-icon { width: 28px; height: 28px; }
   .service-layout { grid-template-columns: 1fr; }
-  .service-card { min-height: 305px; }
-  .service-rules { height: 150px; }
 }
 .categories a[aria-current='true'] { color: #764b28; text-decoration: underline; text-underline-offset: .22em; }
 
@@ -354,21 +348,26 @@ em { color: var(--brass); }
   outline-offset: -6px;
   padding: clamp(.85rem, 3vw, 2rem);
 }
-.reviews-widget {
-  display: block;
-  width: 100%;
-  height: clamp(36rem, 75vh, 52rem);
-  border: 1px solid #a4774d;
-  background: var(--paper);
+.reviews-venues {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
 }
-.reviews-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .75rem;
+.reviews-venues .reviews-panel { display: grid; align-content: start; justify-items: start; gap: .85rem; }
+.reviews-venues h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .3rem; }
+.reviews-heading .rosette { --mark: url('/images/rosette.svg'); }
+.service-prices { margin: 1.2rem 0 0; }
+.service-prices > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid #bca289;
 }
-.reviews-actions button { font: inherit; cursor: pointer; }
-.reviews-widget { margin-block-start: 1.25rem; }
+.service-prices dt { font-size: clamp(1rem, 2vw, 1.18rem); }
+.service-prices dd { margin: 0; white-space: nowrap; font-weight: bold; color: #704323; }
+.service-note { margin-top: 1rem; color: #654d37; font-size: .94rem; }
 
 @media (max-width: 720px) {
   .event-cards { grid-template-columns: 1fr; }

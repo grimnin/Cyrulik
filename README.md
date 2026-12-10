@@ -39,8 +39,8 @@ Compose używa poświadczeń deweloperskich i udostępnia bazę wyłącznie loka
 
 - Strona główna, gastrobar pod `/kafeteria`, fryzjerstwo pod `/fryzjerstwo`, informacje i kontakt pod `/o-nas`, wydarzenia specjalne oraz opinie.
 - API `GET /api/menu` zwraca roboczy wybór pozycji z dostarczonych kart. Pole `image` jest opcjonalne. Źródłem danych jest plik `backend/src/main/resources/prototype/menu.json`; ceny wymagają potwierdzenia przed publikacją.
-- `GET /api/links` udostępnia adresy przycisków. Ustaw `BOOKING_URL` i `ORDERING_URL` na adresy profili lokalu po ich weryfikacji. Domyślne adresy prowadzą do stron głównych Booksy i Pyszne.pl. Etykietę dostawcy zamówień ustawia `ORDERING_PROVIDER`.
-- Cennik fryzjerski i godziny otwarcia czekają na dane od właściciela. Zdjęcia i znak w nagłówku są materiałem ilustracyjnym prototypu.
+- `GET /api/links` udostępnia adresy przycisków. Ustaw `BOOKING_URL` i `ORDERING_URL` na adresy profili lokalu po ich weryfikacji. Domyślne adresy prowadzą do profilu salonu w Booksy i do gastrobaru na Pyszne.pl (pod nazwą Tauzen Pizza). Etykietę dostawcy zamówień ustawia `ORDERING_PROVIDER`.
+- Widok fryzjerstwa pokazuje wybór usług z Booksy. Godziny otwarcia czekają na dane od właściciela. Zdjęcia i znak w nagłówku są materiałem ilustracyjnym prototypu.
 
 ## Kod i podgląd
 
