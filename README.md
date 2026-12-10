@@ -46,18 +46,4 @@ Compose używa poświadczeń deweloperskich i udostępnia bazę wyłącznie loka
 
 Kod aplikacji znajduje się w tym repozytorium. Zasady współpracy i kryteria zmian opisuje [AGENTS.md](AGENTS.md). Prywatny podgląd do konsultacji działa w ChatGPT Sites ze statyczną kopią danych menu. Lokalna aplikacja używa API Spring Boot, a test integracyjny własnego PostgreSQL z Testcontainers.
 
-### Opinie Google na podstronie `/opinie`
-
-W środowisku docelowym udostępnij plik `/google-reviews.json` obok plików frontendu, np. w `frontend/public` podczas lokalnej pracy:
-
-```json
-{
-  "apiKey": "KLUCZ_PRZEGLĄDARKOWY",
-  "salon": "PLACE_ID_SALONU",
-  "gastro": "PLACE_ID_GASTROBARU"
-}
-```
-
-W Google Cloud włącz rozliczenia, Maps JavaScript API i Places API (New).
-Użyj klucza przeglądarkowego ograniczonego do tych usług i do domen, z których
-działa strona. Frontend pobiera do pięciu opinii dla każdej wizytówki.
+Podstrona `/opinie` korzysta z ręcznie wybranych recenzji z Booksy i Google.
