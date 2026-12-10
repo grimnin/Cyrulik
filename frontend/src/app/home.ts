@@ -27,16 +27,6 @@ import { RouterLink } from '@angular/router';
         <a class="button" routerLink="/fryzjerstwo">Poznaj usługi <span aria-hidden="true">→</span></a>
       </article>
     </section>
-    <section class="shell history">
-      <div id="o-nas">
-        <h2>Poznaj historię Cyrulika Śląskiego</h2>
-        <p>Cyrulik Śląski powstał ze scalenia dwóch naszych pasji – zamiłowania do fryzjerstwa oraz tradycji i dziedzictwa kulturowego Śląska.</p>
-      </div>
-      <div id="kontakt">
-        <h2>Kontakt</h2>
-        <p>Adres i godziny otwarcia czekają na potwierdzenie.</p>
-      </div>
-    </section>
   `,
 })
 export class Home {}

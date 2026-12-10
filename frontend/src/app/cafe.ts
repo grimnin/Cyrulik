@@ -1,3 +1,4 @@
+import { businessLinks } from './business-links';
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -18,7 +19,7 @@ type MenuState =
         <h1>Smaki <em>i aromaty</em></h1>
         <div class="ornament left" aria-hidden="true"><i class="motif mining"></i></div>
         @let links = content.links();
-        <a class="button filled" [href]="links?.orderingUrl ?? 'https://www.pyszne.pl/'">Zamów online <span aria-hidden="true">→</span></a>
+        <a class="button filled" [href]="links?.orderingUrl ?? orderUrl">Zamów online <span aria-hidden="true">→</span></a>
         <p class="provider">Przez {{ links?.orderingProvider ?? 'Pyszne.pl' }}</p>
       </div>
     </section>
@@ -69,13 +70,18 @@ type MenuState =
         }
       </div>
       @if (state.status === 'ready') {
-        <a class="season-link" routerLink="/kafeteria" fragment="sezon"><span aria-hidden="true">❧</span> Karta sezonowa <span aria-hidden="true">❧</span></a>
+        <a class="season-link" routerLink="/kafeteria" [fragment]="category() === 'sezon' ? 'menu-title' : 'sezon'">
+          <span aria-hidden="true">❧</span>
+          {{ category() === 'sezon' ? 'Wróć do menu standardowego' : 'Karta sezonowa' }}
+          <span aria-hidden="true">❧</span>
+        </a>
       }
     </section>
   `,
 })
 export class Cafe {
   protected readonly content = inject(Content);
+  protected readonly orderUrl = businessLinks.ordering;
   protected readonly menu = toSignal(
     this.content.loadMenu().pipe(
       map((sections): MenuState => ({ status: 'ready', sections })),

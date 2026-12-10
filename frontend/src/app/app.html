@@ -5,10 +5,11 @@
       <img src="/images/brand.webp" alt="" width="169" height="101">
     </a>
     <nav aria-label="Nawigacja główna">
-      <a routerLink="/kafeteria" routerLinkActive="current" ariaCurrentWhenActive="page">Kafeteria</a>
+      <a routerLink="/kafeteria" routerLinkActive="current" ariaCurrentWhenActive="page">Gastrobar</a>
       <a routerLink="/fryzjerstwo" routerLinkActive="current" ariaCurrentWhenActive="page">Fryzjerstwo</a>
-      <a routerLink="/" fragment="o-nas">O nas</a>
-      <a routerLink="/" fragment="kontakt">Kontakt</a>
+      <a routerLink="/wydarzenia-specjalne" routerLinkActive="current" ariaCurrentWhenActive="page">Wydarzenia specjalne</a>
+      <a routerLink="/opinie" routerLinkActive="current" ariaCurrentWhenActive="page">Opinie</a>
+      <a routerLink="/o-nas" fragment="kontakt" routerLinkActive="current" [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'exact' }" ariaCurrentWhenActive="location">Kontakt</a>
     </nav>
   </div>
 </header>
@@ -19,6 +20,6 @@
   <div class="ornament" aria-hidden="true"><span>✦</span></div>
   <div class="shell footer-layout">
     <a class="footer-brand" routerLink="/">Cyrulik Śląski</a>
-    <a routerLink="/" fragment="kontakt">Kontakt</a>
+    <a routerLink="/o-nas" fragment="kontakt">Kontakt</a>
   </div>
 </footer>
