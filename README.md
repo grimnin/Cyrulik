@@ -45,3 +45,5 @@ Compose używa poświadczeń deweloperskich i udostępnia bazę wyłącznie loka
 ## Kod i podgląd
 
 Kod aplikacji znajduje się w tym repozytorium. Zasady współpracy i kryteria zmian opisuje [AGENTS.md](AGENTS.md). Prywatny podgląd do konsultacji działa w ChatGPT Sites ze statyczną kopią danych menu. Lokalna aplikacja używa API Spring Boot, a test integracyjny własnego PostgreSQL z Testcontainers.
+
+Podstrona `/opinie` korzysta z ręcznie wybranych recenzji z Booksy i Google.

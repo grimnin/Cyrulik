@@ -7,6 +7,7 @@ export interface MenuItem {
   name: string;
   description?: string;
   price?: number;
+  priceLabel?: string;
   image?: string;
 }
 
@@ -14,6 +15,7 @@ export interface MenuSection {
   id: string;
   name: string;
   items: MenuItem[];
+  note?: string;
 }
 
 interface ExternalLinks {
