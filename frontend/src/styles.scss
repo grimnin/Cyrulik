@@ -159,8 +159,8 @@ em { color: var(--brass); }
   background-size: cover;
   background-position: center;
 }
-.cafe-gateway { background-image: linear-gradient(0deg, #170f0bf5 1%, #170f0b22 86%), url('/images/dessert.webp'); }
-.salon-gateway { background-image: linear-gradient(0deg, #170f0bf5 1%, #170f0b22 86%), url('/images/barber.webp'); background-position: 70%; }
+.cafe-gateway { background-image: linear-gradient(0deg, #170f0bf5 1%, #170f0b22 86%), url('/images/oferta-gastrobar.webp'); }
+.salon-gateway { background-image: linear-gradient(0deg, #170f0bf5 1%, #170f0b22 86%), url('/images/oferta-salon.webp'); background-position: 43% center; }
 .gateway h2 { font-size: clamp(2.2rem, 4.5vw, 4rem); line-height: 1; }
 .gateway p { font-style: italic; color: var(--brass); margin: .55rem 0 1rem; font-size: 1.2rem; }
 .history {
@@ -322,17 +322,17 @@ em { color: var(--brass); }
 .feature-page { padding-block: clamp(2rem, 5vw, 4rem); }
 .feature-page h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-block-end: 1.25rem; }
 .feature-page > h2 { font-size: 1.35rem; margin-block-end: 1rem; }
-.event-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-.event-cards figure { margin: 0; }
-.event-cards a {
-  display: block;
-  background: #211710;
-  border: 1px solid #765236;
-  color: var(--cream);
-  text-underline-offset: .2em;
-}
-.event-cards img { width: 100%; height: auto; }
-.event-cards a span { display: block; padding: 1rem; }
+.events-page { max-width: 700px; }
+.event-posts { display: grid; gap: 1.5rem; }
+.event-post { border: 1px solid #765236; background: #211710; }
+.event-post header { display: flex; align-items: center; gap: .85rem; padding: 1rem 1.25rem 0; }
+.event-avatar { object-fit: contain; border: 1px solid #765236; border-radius: 50%; padding: 4px; }
+.event-post header small { display: block; color: var(--brass); margin-top: .2rem; }
+.event-post h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); margin: .9rem 1.25rem 1rem; }
+.event-image, .event-image img { display: block; width: 100%; }
+.event-image img { height: auto; }
+.event-post footer { padding: .8rem 1.25rem; }
+.event-post footer a { color: var(--cream); text-underline-offset: .2em; }
 .reviews-heading {
   text-align: center;
   margin-block-end: 1.5rem;
@@ -370,7 +370,6 @@ em { color: var(--brass); }
 .service-note { margin-top: 1rem; color: #654d37; font-size: .94rem; }
 
 @media (max-width: 720px) {
-  .event-cards { grid-template-columns: 1fr; }
   .footer-layout { flex-wrap: wrap; }
 }
 
