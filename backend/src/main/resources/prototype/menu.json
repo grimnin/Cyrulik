@@ -1,31 +1,598 @@
 [
-  {"id":"dania","name":"Dania","items":[
-    {"name":"Mariano Italiano","description":"Panuozzo"},
-    {"name":"Naleśniki kremowe","description":"Łosoś, mascarpone, oliwa, parmezan i pieprz.","price":29}
-  ]},
-  {"id":"pizza","name":"Pizza","items":[
-    {"name":"Ich Troje","description":"Pizza rossa, 32 cm.","price":39},
-    {"name":"Zbuntowany Anioł","description":"Pizza rossa, 32 cm.","price":46}
-  ]},
-  {"id":"desery","name":"Desery","items":[
-    {"name":"Domowa beza z czereśniami i migdałami","price":25,"image":"/images/pavlova.webp"},
-    {"name":"Brownie z masłem orzechowym i kajmakiem"}
-  ]},
-  {"id":"napoje","name":"Napoje","items":[
-    {"name":"Lemoniada domowa","description":"0,4 l lub 1 l"},
-    {"name":"Espresso","price":8},
-    {"name":"Latte","price":16,"image":"/images/coffee.webp"},
-    {"name":"Napar imbirowy","description":"400 ml","price":18}
-  ]},
-  {"id":"koktajle","name":"Koktajle, piwo i wino","items":[
-    {"name":"Hugo","price":27},
-    {"name":"Aperol Spritz","price":29},
-    {"name":"Żywiec 0%","price":12}
-  ]},
-  {"id":"sezon","name":"Karta jesienna","items":[
-    {"name":"Jesienne vege kluski","image":"/images/dumplings.webp","description":"Kluski śląskie, boczniaki, śmietana, cebula, pietruszka i parmezan.","price":32},
-    {"name":"Naleśniki jesieniary","price":29},
-    {"name":"Lody z malinami i bezą","price":27},
-    {"name":"Herbata sezonowa","price":18}
-  ]}
+  {
+    "id": "dania",
+    "name": "Kluski",
+    "items": [
+      {
+        "name": "Wirujący Sex",
+        "price": 32
+      },
+      {
+        "name": "Tokyo Drift",
+        "description": "Kluski w wersji azjatyckiej",
+        "price": 36
+      },
+      {
+        "name": "M jak miłość",
+        "price": 28
+      }
+    ],
+    "note": "Porcja klusek to 250 g."
+  },
+  {
+    "id": "dania-salatki",
+    "name": "Sałatki",
+    "items": [
+      {
+        "name": "Paris Hilton",
+        "description": "Burak, kozi ser dojrzewający, rukola, orzechy włoskie, balsamico",
+        "price": 30
+      },
+      {
+        "name": "Niania Frania",
+        "description": "Szynka dojrzewająca, suszone pomidory, czarne oliwki, sałaty z rukolą, pomidorki, parmezan, miodowy winegret",
+        "price": 35
+      },
+      {
+        "name": "Miranda",
+        "description": "Kurczak, boczek, cebula, pomidorki, sałaty, pestki słonecznika, sos czosnkowy lub śmietanowy",
+        "price": 30
+      }
+    ]
+  },
+  {
+    "id": "dania-dzieci",
+    "name": "Do bajtli",
+    "items": [
+      {
+        "name": "Zapiekane ziemniaczki i kawałki kurczaka",
+        "description": "Sos pomidorowy lub keczup",
+        "price": 30
+      },
+      {
+        "name": "Kluski z sosem pieczeniowym",
+        "price": 23
+      },
+      {
+        "name": "Mini pizza z dowolnym składnikiem",
+        "price": 30
+      }
+    ]
+  },
+  {
+    "id": "dania-panuozzo",
+    "name": "Panuozzo (kanapki z ciasta pizzowego)",
+    "items": [
+      {
+        "name": "Mariano Italiano",
+        "description": "Kurczak, rukola, czerwona cebulka, pomidorki, parmezan, sos bazyliowy",
+        "price": 37
+      },
+      {
+        "name": "Don Corleone",
+        "description": "Boczek, szynka, salami, mozzarella, rukola, parmezan, sos sriracha BBQ",
+        "price": 39
+      }
+    ]
+  },
+  {
+    "id": "dania-przekaski",
+    "name": "Przekąski",
+    "items": [
+      {
+        "name": "Pasta la Vista Baby",
+        "description": "Pieczywo pizzowe z pastami",
+        "price": 15
+      },
+      {
+        "name": "Sami Swoi",
+        "description": "Kartofle z pieca z parmezanem i sosem do wyboru",
+        "price": 15
+      },
+      {
+        "name": "Desperado",
+        "description": "Chrupiące nachosy zapieczone z serem, sos pomidorowy i czosnkowy",
+        "price": 20
+      }
+    ]
+  },
+  {
+    "id": "dania-nalesniki",
+    "name": "Naleśniki wytrawne",
+    "items": [
+      {
+        "name": "Kremowe",
+        "description": "Łosoś, mascarpone, oliwa, parmezan, pieprz",
+        "price": 29
+      },
+      {
+        "name": "Boczkowe",
+        "description": "Boczek, sos pomidorowy, mozzarella, oliwki",
+        "price": 28
+      },
+      {
+        "name": "Włoskie",
+        "description": "Kurczak, cebula, sos bazyliowy, pomidorki, rukola, parmezan",
+        "price": 30
+      }
+    ],
+    "note": "Porcja to dwa naleśniki podsmażane na maśle lub odpiekane w piecu."
+  },
+  {
+    "id": "desery",
+    "name": "Desery",
+    "items": [
+      {
+        "name": "Brownie z masłem orzechowym i kajmakiem",
+        "price": 15
+      },
+      {
+        "name": "Domowa beza z czereśniami i migdałami",
+        "price": 25
+      },
+      {
+        "name": "Crumble",
+        "description": "Owoce z pieca pod kruszonką z brązowym cukrem i kwaśną śmietaną",
+        "price": 22
+      }
+    ]
+  },
+  {
+    "id": "desery-nalesniki",
+    "name": "Naleśniki deserowe",
+    "items": [
+      {
+        "name": "Klasyczne",
+        "description": "Słodki twarożek, owoce, polewa z białej czekolady",
+        "price": 25
+      },
+      {
+        "name": "Z Nutellą",
+        "description": "Nutella, owoce, cukier puder",
+        "price": 25
+      },
+      {
+        "name": "Lotus",
+        "description": "Krem i ciasteczka Lotus, twarożek, polewa z białej czekolady, konfitura porzeczkowa, bita śmietana",
+        "price": 28
+      }
+    ]
+  },
+  {
+    "id": "pizza",
+    "name": "Pizza rossa · 32 cm",
+    "items": [
+      {
+        "name": "Małgośka",
+        "description": "Mozzarella, sos pomidorowy",
+        "price": 34
+      },
+      {
+        "name": "Mambo nr 1",
+        "description": "Mozzarella i jeden składnik do wyboru: pieczarki, szynka, salami, kurczak lub warzywa",
+        "price": 36
+      },
+      {
+        "name": "Ich Troje",
+        "description": "Mozzarella, szynka, pieczarki",
+        "price": 39
+      },
+      {
+        "name": "Strażnik Texasu",
+        "description": "Mozzarella, kurczak, kukurydza, BBQ",
+        "price": 39
+      },
+      {
+        "name": "Joey Tribiani",
+        "description": "Mozzarella, szynka, boczek, salami, czarne oliwki, parmezan",
+        "price": 45
+      },
+      {
+        "name": "Stefan Siara Siarzewski",
+        "description": "Mozzarella, szynka, boczek, salami, cebula, pieczarki",
+        "price": 48
+      },
+      {
+        "name": "Spacer Farmera",
+        "description": "Mozzarella, szynka, boczek, papryka, cebula, kukurydza",
+        "price": 43
+      },
+      {
+        "name": "Ananasy z mojej klasy",
+        "description": "Mozzarella, szynka, ananas",
+        "price": 40
+      },
+      {
+        "name": "Ser Elton John",
+        "description": "Mozzarella, lazur, ser kozi, grana padano",
+        "price": 40
+      },
+      {
+        "name": "Komisarz Ryba",
+        "description": "Mozzarella, tuńczyk, cebula",
+        "price": 39
+      },
+      {
+        "name": "Adwokat Diabła",
+        "description": "Mozzarella, salami, cebula, jalapeño, sriracha",
+        "price": 45
+      },
+      {
+        "name": "Gianluigi Buffon",
+        "description": "Mozzarella, szynka dojrzewająca, rukola, pomidory, grana padano",
+        "price": 49
+      },
+      {
+        "name": "Breakfast at Tiffany’s",
+        "description": "Mozzarella, boczek, jajko",
+        "price": 39
+      },
+      {
+        "name": "Zbuntowany Anioł",
+        "description": "Mozzarella, papryka, suszone pomidory, oliwki, cukinia, kapary, rukola. Możliwa opcja bez sera",
+        "price": 46
+      },
+      {
+        "name": "Wojownicze Żółwie Ninja",
+        "description": "Mozzarella, salami, kurczak, ogórek kiszony, ser lazur, słodki sos chilli",
+        "price": 48
+      },
+      {
+        "name": "Monica Bellucci",
+        "description": "Mozzarella, oliwki, szynka, pieczarki, karczochy",
+        "price": 46
+      },
+      {
+        "name": "Słoneczny Patrol",
+        "description": "Mozzarella, suszone pomidory, sriracha, cebula, szynka dojrzewająca, grana padano",
+        "price": 46
+      }
+    ],
+    "note": "Pizza w stylu nowojorskim. Jeden sos w cenie: pomidorowy, czosnkowy, śmietanowy, słodkie chilli, BBQ mayo lub sriracha. Dodatkowy sos +2 zł."
+  },
+  {
+    "id": "pizza-bianca",
+    "name": "Pizza bianca · 32 cm",
+    "items": [
+      {
+        "name": "Dr Quinn",
+        "description": "Mozzarella, grana padano, pomidory, rukola, świeża bazylia",
+        "price": 40
+      },
+      {
+        "name": "Rachel Green",
+        "description": "Mozzarella, kozi ser, cukinia, cebula, konfitura figowa ze śliwką, świeża bazylia",
+        "price": 48
+      },
+      {
+        "name": "Bracia Golec",
+        "description": "Ser, por, boczek, bryndza",
+        "price": 46
+      },
+      {
+        "name": "Dolly Parton",
+        "description": "Mozzarella, śmietana, papryka, cebula, pieczarki",
+        "price": 45
+      }
+    ]
+  },
+  {
+    "id": "napoje",
+    "name": "Kawa, herbata i napary",
+    "items": [
+      {
+        "name": "Espresso",
+        "price": 8
+      },
+      {
+        "name": "Czarna kawa",
+        "priceLabel": "10 / 15 zł"
+      },
+      {
+        "name": "Biała kawa / cappuccino",
+        "price": 12
+      },
+      {
+        "name": "Latte",
+        "price": 16
+      },
+      {
+        "name": "Latte smakowe",
+        "description": "Słony karmel, migdał, pistacja, wanilia, kokos lub korzenna. Bita śmietana +3 zł",
+        "price": 18
+      },
+      {
+        "name": "Herbata Dilmah",
+        "price": 12
+      },
+      {
+        "name": "Herbata rozgrzewająca",
+        "description": "Dilmah Ceylon, cytrusy, goździki, imbir, miód i konfitura",
+        "price": 18
+      },
+      {
+        "name": "Herbata sezonowa",
+        "description": "Zapytaj, co aktualnie parzymy",
+        "price": 18
+      },
+      {
+        "name": "Napar imbirowy (400 ml)",
+        "description": "Imbir, cytrusy, goździki, syrop korzenny, domowa konfitura z breńskiej pigwy",
+        "price": 18
+      },
+      {
+        "name": "Czerwony napar kwiatowy (400 ml)",
+        "description": "Suszone owoce, hibiskus, dzika róża, syrop z bzu",
+        "price": 20
+      }
+    ]
+  },
+  {
+    "id": "napoje-zimne",
+    "name": "Napoje zimne",
+    "items": [
+      {
+        "name": "Gazowane (0,33 l)",
+        "description": "Cola Zero, Cola, Fanta, Sprite lub Kinley",
+        "price": 10
+      },
+      {
+        "name": "Lemoniada domowa (0,4 l / 1 l)",
+        "description": "Porzeczka z miętą, mango z marakują lub cytrusowa bez cukru",
+        "priceLabel": "12 / 25 zł"
+      },
+      {
+        "name": "Soczek (0,3 l)",
+        "description": "Naturalny tłoczony sok jabłkowy",
+        "price": 10
+      },
+      {
+        "name": "Apfelshorle (0,4 l)",
+        "description": "Naturalny tłoczony sok jabłkowy, woda gazowana, lód, cytrusy",
+        "price": 15
+      },
+      {
+        "name": "Woda",
+        "description": "Gazowana lub niegazowana",
+        "priceLabel": "10 / 16 zł"
+      }
+    ]
+  },
+  {
+    "id": "napoje-koktajle",
+    "name": "Koktajle",
+    "items": [
+      {
+        "name": "Owocowy Spritz",
+        "description": "Prosecco lub frizzante, owoce, woda gazowana, syrop lub purée, cytrusy i lód",
+        "price": 27
+      },
+      {
+        "name": "Hugo",
+        "description": "Prosecco lub frizzante, syrop z bzu, limonki, mięta, lód",
+        "price": 27
+      },
+      {
+        "name": "Aperol Spritz",
+        "description": "Prosecco lub frizzante, Aperol, woda gazowana, pomarańcze i lód",
+        "price": 29
+      },
+      {
+        "name": "Lavender Gin Fizz",
+        "description": "Gin, syrop lawendowy, sok z cytryny, woda gazowana i lód",
+        "price": 20
+      },
+      {
+        "name": "Cuba Libre",
+        "description": "Jasny rum, cola, sok z limonki, limonka, mięta i lód",
+        "price": 25
+      },
+      {
+        "name": "Sex on the Beach",
+        "description": "Finlandia Redberry, likier Peach, grenadyna, lód i sok pomarańczowy",
+        "price": 25
+      },
+      {
+        "name": "Sangria (1 l)",
+        "description": "Czerwone wino domu, owoce, Fanta i syrop porzeczkowy",
+        "price": 65
+      },
+      {
+        "name": "Party Lemonade (1 l)",
+        "description": "Białe wino domu, cytrynówka, truskawki, syrop mango, mięta i cytrusy",
+        "price": 70
+      }
+    ]
+  },
+  {
+    "id": "napoje-mocktaile",
+    "name": "Mocktaile 0%",
+    "items": [
+      {
+        "name": "Hugolina",
+        "description": "Prosecco lub frizzante 0%, syrop z bzu, woda gazowana, limonki, mięta i lód",
+        "price": 25
+      },
+      {
+        "name": "Aperol 0%",
+        "description": "Prosecco lub frizzante 0%, Aperol 0%, woda gazowana i pomarańcze",
+        "price": 29
+      },
+      {
+        "name": "Blackberry Tonic",
+        "description": "Tonik, czarne porzeczki, syrop porzeczkowy, cytryna i lód",
+        "price": 20
+      },
+      {
+        "name": "Strawberry Lemonade",
+        "description": "Lemoniada, purée truskawkowe, mięta i lód",
+        "price": 20
+      }
+    ]
+  },
+  {
+    "id": "napoje-piwo-wino",
+    "name": "Piwo i wino",
+    "items": [
+      {
+        "name": "Piwo lane Żywiec",
+        "priceLabel": "10 / 12 zł"
+      },
+      {
+        "name": "Żywiec 0%",
+        "description": "Butelka, klasyczne lub owocowe",
+        "price": 12
+      },
+      {
+        "name": "Piwa kraftowe",
+        "description": "Zapytaj o aktualny wybór",
+        "priceLabel": "16–22 zł"
+      },
+      {
+        "name": "Piwna Truskawka",
+        "description": "Piwo lane, purée i syrop truskawkowy, mięta, lód i owoce",
+        "price": 15
+      },
+      {
+        "name": "Wino domu",
+        "description": "Białe, czerwone lub różowe. Selekcja z Manufaktury Win w Tarnowskich Górach",
+        "priceLabel": "15 / 80 zł"
+      },
+      {
+        "name": "Prosecco / frizzante",
+        "priceLabel": "15 / 80 zł"
+      }
+    ]
+  },
+  {
+    "id": "sezon-dania",
+    "name": "Dania jesienne",
+    "items": [
+      {
+        "name": "Takie nasze Gemuse",
+        "description": "Bułka z naszego ciasta, kurczak, warzywa w charakterystycznym sosie, ser bałkański i mięta",
+        "price": 36
+      },
+      {
+        "name": "Polędwiczki w grzybach",
+        "description": "Wieprzowe polędwiczki, kluski śląskie, sos grzybowy i buraczki",
+        "price": 55
+      },
+      {
+        "name": "Jesienne vege kluski",
+        "description": "Kluski śląskie, boczniaki, śmietana, cebula, pietruszka i parmezan",
+        "price": 32
+      },
+      {
+        "name": "Sałatka Kochane Kłopoty",
+        "description": "Burak, ser bałkański, sałaty, kasza kuskus, żurawina, pestki dyni i sos musztardowo-miodowy",
+        "price": 35
+      }
+    ]
+  },
+  {
+    "id": "sezon-pizza",
+    "name": "Pizza sezonowa",
+    "items": [
+      {
+        "name": "Grzybobranie",
+        "description": "Biała baza, mozzarella, boczniaki, czosnek, pietruszka i parmezan. Boczek +7 zł",
+        "price": 45
+      },
+      {
+        "name": "Bercik",
+        "description": "Czerwona baza, mozzarella, krupniok, jabłko, cebula i majeranek",
+        "price": 52
+      },
+      {
+        "name": "Ogórek, ogórek, ogórek…",
+        "description": "Biała baza, mozzarella, kurczak, ogórek piklowy, jalapeño i sos sweet chilli",
+        "price": 45
+      }
+    ]
+  },
+  {
+    "id": "sezon-nalesniki",
+    "name": "Naleśniki",
+    "items": [
+      {
+        "name": "Naleśniki Jesieniary",
+        "description": "Twarożek, konfitura śliwkowa, cynamon, ciasteczka korzenne Lotus i sos z białej czekolady",
+        "price": 29
+      },
+      {
+        "name": "Naleśniki Zapieksowe",
+        "description": "Zasmażane pieczarki z mozzarellą i keczup. Boczek +7 zł",
+        "price": 27
+      }
+    ]
+  },
+  {
+    "id": "sezon-deser",
+    "name": "Deser",
+    "items": [
+      {
+        "name": "Lody z malinami i bezą",
+        "description": "Lody waniliowe, maliny, beza i bita śmietana",
+        "price": 27
+      }
+    ]
+  },
+  {
+    "id": "sezon-drinki",
+    "name": "Drinki",
+    "items": [
+      {
+        "name": "Bloody Spritz",
+        "description": "Krwawy szprycer z brokatem na bazie czerwonego wina ze Sprite’em",
+        "price": 29
+      },
+      {
+        "name": "Grzaniec domowy",
+        "description": "Czerwone wino, cytrusy, przyprawy korzenne i domowy syrop korzenny",
+        "price": 25
+      },
+      {
+        "name": "Hot Aperol",
+        "description": "Białe wino, Aperol i sok jabłkowy",
+        "price": 29
+      },
+      {
+        "name": "Apple Pie",
+        "description": "Whisky Jameson, sok jabłkowy, domowy syrop korzenny i pomarańcze",
+        "price": 28
+      },
+      {
+        "name": "Grzaniec 0%",
+        "description": "Tłoczony sok jabłkowy, przyprawy korzenne i cytrusy",
+        "price": 20
+      },
+      {
+        "name": "Hot Aperol 0%",
+        "description": "Prosecco 0%, Aperol 0% i sok jabłkowy",
+        "price": 29
+      }
+    ]
+  },
+  {
+    "id": "sezon-napoje",
+    "name": "Napoje rozgrzewające",
+    "items": [
+      {
+        "name": "Herbata sezonowa",
+        "description": "Herbata borówkowa, borówki, syrop cynamonowy i cytrusy z goździkami",
+        "price": 18
+      },
+      {
+        "name": "Kawa Spicy Hazelnut",
+        "description": "Duże latte, syrop z orzecha laskowego, przyprawy korzenne, bita śmietana i ciasteczko korzenne",
+        "price": 22
+      },
+      {
+        "name": "Napar imbirowy",
+        "description": "Imbir, cytrusy, róża, goździki, domowa konfitura z breńskiej pigwy i syrop korzenny",
+        "price": 18
+      }
+    ]
+  }
 ]

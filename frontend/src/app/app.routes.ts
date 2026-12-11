@@ -8,6 +8,7 @@ import { Reviews } from './reviews';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Cyrulik Śląski' },
+  { path: 'kafeteria/karta-sezonowa', component: Cafe, data: { seasonal: true }, title: 'Karta sezonowa | Cyrulik Śląski' },
   { path: 'kafeteria', component: Cafe, title: 'Kafeteria | Cyrulik Śląski' },
   { path: 'fryzjerstwo', component: Salon, title: 'Fryzjerstwo | Cyrulik Śląski' },
   { path: 'o-nas', component: About, title: 'O nas | Cyrulik Śląski' },

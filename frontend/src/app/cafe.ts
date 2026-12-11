@@ -4,7 +4,7 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
-import { Content, MenuItem, MenuSection } from './content';
+import { Content, MenuSection } from './content';
 
 type MenuState =
   | { status: 'loading' }
@@ -13,7 +13,9 @@ type MenuState =
 
 @Component({
   imports: [CurrencyPipe, RouterLink],
+  styles: `.season-section-link { display: inline-block; margin: .25rem .9rem .65rem 0; }`,
   template: `
+    @if (!seasonal) {
     <section class="hero cafe-hero">
       <div class="shell hero-copy">
         <h1>Smaki <em>i aromaty</em></h1>
@@ -23,8 +25,9 @@ type MenuState =
         <p class="provider">Przez {{ links?.orderingProvider ?? 'Pyszne.pl' }}</p>
       </div>
     </section>
+    }
     @let state = menu();
-    @if (state.status === 'ready') {
+    @if (!seasonal && state.status === 'ready') {
       <nav class="categories" aria-label="Kategorie menu">
         <div class="shell">
           <a routerLink="/kafeteria" fragment="dania" [attr.aria-current]="category() === 'dania' ? 'true' : null"><i class="category-icon dish" aria-hidden="true"></i>Dania</a>
@@ -35,15 +38,28 @@ type MenuState =
       </nav>
     }
     <section class="shell detail-content" aria-labelledby="menu-title">
-      <div class="dessert-photo" role="img" aria-label="Ilustracyjne zdjęcie wypieku"></div>
+      <a class="season-link" [routerLink]="seasonal ? '/kafeteria' : '/kafeteria/karta-sezonowa'"
+         [fragment]="seasonal ? 'menu-title' : undefined">
+        {{ seasonal ? '← Wróć do karty głównej' : 'Zobacz kartę sezonową →' }}
+      </a>
       <div class="paper cafe-paper">
-        <h2 id="menu-title"><i class="motif shaft" aria-hidden="true"></i> Karta</h2>
+        <h2 id="menu-title"><i class="motif shaft" aria-hidden="true"></i> {{ seasonal ? 'Karta sezonowa · Jesień' : 'Karta główna' }}</h2>
+        @if (seasonal) {
+          <nav aria-label="Sekcje karty sezonowej">
+            @for (section of visibleSections(); track section.id) {
+              <a class="season-section-link" routerLink="/kafeteria/karta-sezonowa" [fragment]="section.id">{{ section.name }}</a>
+            }
+          </nav>
+        } @else if (category() && category() !== 'menu-title') {
+          <a routerLink="/kafeteria" fragment="menu-title">Pokaż całą kartę</a>
+        }
 
         @if (state.status === 'ready') {
           <div class="menu-grid">
             @for (section of visibleSections(); track section.id) {
               <section [id]="section.id">
                 @if (section.name) { <h3>{{ section.name }}</h3> }
+                @if (section.note) { <p class="menu-note">{{ section.note }}</p> }
                 <ul class="menu-list">
                   @for (item of section.items; track item.name) {
                     <li>
@@ -53,7 +69,9 @@ type MenuState =
                       <div><strong>{{ item.name }}</strong>
                         @if (item.description) { <p>{{ item.description }}</p> }
                       </div>
-                      @if (item.price !== undefined) {
+                      @if (item.priceLabel) {
+                        <span class="price">{{ item.priceLabel }}</span>
+                      } @else if (item.price !== undefined) {
                         <span class="price">{{ item.price | currency:'PLN':'zł':'1.0-2':'pl' }}</span>
                       }
                     </li>
@@ -62,20 +80,18 @@ type MenuState =
               </section>
             }
           </div>
-          <p class="menu-note">Wybrane pozycje z przesłanych kart. Aktualność oferty i cen wymaga potwierdzenia.</p>
+          @if (seasonal) {
+            <p class="menu-note">W czwartki wypiekamy swojskie cynamonki.</p>
+            <p>W niedziele zapraszamy na śląski łobiod: rolada, kluski i modro kapusta.</p>
+          } @else {
+            <p class="menu-note">Zapytaj w lokalu o menu niedzielne i ofertę przyjęć okolicznościowych.</p>
+          }
         } @else if (state.status === 'error') {
           <p role="status">Menu jest chwilowo niedostępne.</p>
         } @else {
           <p role="status">Wczytywanie menu…</p>
         }
       </div>
-      @if (state.status === 'ready') {
-        <a class="season-link" routerLink="/kafeteria" [fragment]="category() === 'sezon' ? 'menu-title' : 'sezon'">
-          <span aria-hidden="true">❧</span>
-          {{ category() === 'sezon' ? 'Wróć do menu standardowego' : 'Karta sezonowa' }}
-          <span aria-hidden="true">❧</span>
-        </a>
-      }
     </section>
   `,
 })
@@ -89,26 +105,16 @@ export class Cafe {
     ),
     { initialValue: { status: 'loading' } as MenuState },
   );
-  protected readonly category = toSignal(inject(ActivatedRoute).fragment, { initialValue: null });
-  protected readonly visibleSections = computed<MenuSection[]>(() => {
+  private readonly route = inject(ActivatedRoute);
+  protected readonly seasonal = this.route.snapshot.data['seasonal'] === true;
+  protected readonly category = toSignal(this.route.fragment, { initialValue: null });
+  protected readonly visibleSections = computed(() => {
     const state = this.menu();
     if (state.status !== 'ready') return [];
+    const sections = state.sections.filter(({ id }) => id.startsWith('sezon-') === this.seasonal);
     const category = this.category();
-    const matching = state.sections.filter(({ id }) =>
-      id === category || (category === 'napoje' && id === 'koktajle'),
-    );
-    if (matching.length) return matching;
-
-    const featured: MenuItem[] = [];
-    for (const [sectionId, itemName] of [
-      ['sezon', 'Jesienne vege kluski'],
-      ['desery', 'Domowa beza z czereśniami i migdałami'],
-      ['napoje', 'Lemoniada domowa'],
-    ]) {
-      const entry = state.sections.find(({ id }) => id === sectionId)
-        ?.items.find(({ name }) => name === itemName);
-      if (entry) featured.push(entry);
-    }
-    return [{ id: 'wybrane', name: '', items: featured }];
+    if (this.seasonal || !category) return sections;
+    const matching = sections.filter(({ id }) => id === category || id.startsWith(category + '-'));
+    return matching.length ? matching : sections;
   });
 }
